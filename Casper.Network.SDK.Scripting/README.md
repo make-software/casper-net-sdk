@@ -1,6 +1,6 @@
 # Casper.Network.SDK.Scripting
 
-Use `CasperEnv` in a .NET script or console app to create an RPC client, read network settings and load signing keys. The package brings in the core Casper .NET SDK automatically.
+Use `CasperEnv` in a .NET 8 script or console app to create an RPC client, read network settings and load signing keys. The package brings in the core Casper .NET SDK automatically.
 
 ```bash
 dotnet add package Casper.Network.SDK.Scripting

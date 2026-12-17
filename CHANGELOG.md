@@ -14,13 +14,13 @@ All notable changes to this project will be documented in this file.  The format
 
 ### Added
 
-* Added the optional `Casper.Network.SDK.Scripting` package for .NET. Its `CasperEnv` helper loads settings and PEM keys, configures RPC clients with optional CSPR.cloud authentication and logging, and detects the RPC API major version. [PR#125](https://github.com/make-software/casper-net-sdk/pull/125).
+* Added the optional `Casper.Network.SDK.Scripting` package for .NET 8. Its `CasperEnv` helper loads settings and PEM keys, configures RPC clients with optional CSPR.cloud authentication and logging, and detects the RPC API major version. [PR#125](https://github.com/make-software/casper-net-sdk/pull/125).
 
 ## [3.3.0]
 
 ### Added
 
-* Added Casper Event Standard (CES) schema loading, event decoding, and extraction of contract events from execution results through `CESContractSchema`, `CESEvent`, and `CESParser`. These types are provided by the separate `Casper.Network.SDK.CES` NuGet package, which depends on the core SDK and supports .NET and .NET Standard 2.0. Import the `Casper.Network.SDK.CES` namespace to use them. [PR#111](https://github.com/make-software/casper-net-sdk/pull/111).
+* Added Casper Event Standard (CES) schema loading, event decoding, and extraction of contract events from execution results through `CESContractSchema`, `CESEvent`, and `CESParser`. These types are provided by the separate `Casper.Network.SDK.CES` NuGet package, which depends on the core SDK and supports .NET 8 and .NET Standard 2.0. Import the `Casper.Network.SDK.CES` namespace to use them. [PR#111](https://github.com/make-software/casper-net-sdk/pull/111).
 * Added binary deserialization of `CLValue` and `NamedArg` values through `FromBytes()` and `FromReader()` methods on their byte serializers, and of named argument lists through `NamedArg.ListFromBytes()` and `NamedArg.ListFromReader()`. [PR#110](https://github.com/make-software/casper-net-sdk/pull/110).
 * Added `CLValueDictionary.Parse()` to decode dictionary entries into their value bytes, seed URef, and item key, and `CLValueReader` to read values from a binary stream using a known `CLTypeInfo`. [PR#110](https://github.com/make-software/casper-net-sdk/pull/110) and [PR#111](https://github.com/make-software/casper-net-sdk/pull/111).
 * Added a `ServerEventsClient(string sseUrl)` constructor for Casper 2.x nodes that accepts a full HTTP or HTTPS event stream URL, including a custom path and query parameters. [PR#113](https://github.com/make-software/casper-net-sdk/pull/113).
@@ -155,11 +155,11 @@ This version is compatible with Casper node v2.0.0-rc3 and Casper node v1.5.6.
 
 ### Changed
 
-* Updated the .NET target framework to `net8.0` (see Security section).
+* Upgraded the project to .NET 8 (see Security section).
 
 ### Security
 
-* Addressed [CVE-2024-30105](https://github.com/dotnet/runtime/issues/104619) by updating the .NET target framework to `net8.0`.
+* Addressed [CVE-2024-30105](https://github.com/dotnet/runtime/issues/104619) by upgrading the project to .NET 8.
 * Updated BouncyCastle.Cryptography dependency to `v2.4.0` to address a vulnerability in `v2.3.0`.
 
 ## [2.3.0]

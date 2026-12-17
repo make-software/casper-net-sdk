@@ -4,7 +4,7 @@ Get started with `Casper.Network.SDK` quickly by adding a reference to the NuGet
 
 ## Prerequisites
 
-Install the [.NET SDK](https://dotnet.microsoft.com/download/dotnet) to build and run the examples.
+The SDK targets **.NET 8**. Make sure you have the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) installed on your machine.
 
 ## Add the NuGet package to your project
 

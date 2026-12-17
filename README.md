@@ -28,7 +28,7 @@ dotnet add package Casper.Network.SDK
 
 ### Scripting
 
-Install `Casper.Network.SDK.Scripting` to create RPC clients and load settings and PEM keys from environment variables or a `.env` file. See [Scripting with CasperEnv](Casper.Network.SDK.Scripting/README.md) for a .NET example.
+Install `Casper.Network.SDK.Scripting` to create RPC clients and load settings and PEM keys from environment variables or a `.env` file. See [Scripting with CasperEnv](Casper.Network.SDK.Scripting/README.md) for a .NET 8 example.
 
 ```bash
 dotnet add package Casper.Network.SDK.Scripting
