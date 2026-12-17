@@ -16,7 +16,7 @@ public class CasperEnvTest
         _directory = Directory.CreateTempSubdirectory();
         Environment.CurrentDirectory = _directory.FullName;
         File.WriteAllText(".env", """
-            NODE_ADDRESS=http://localhost:11101/rpc
+            NODE_ADDRESS=https://node.example/rpc
             CHAIN_NAME=from-file
             SCRIPT_SETTING="a custom value"
             CSPR_CLOUD_API_KEY=test-cloud-key
@@ -55,7 +55,7 @@ public class CasperEnvTest
     {
         Assert.That(CasperEnv.Get("SCRIPT_SETTING"), Is.EqualTo("a custom value"));
         Assert.That(Environment.GetEnvironmentVariable("SCRIPT_SETTING"), Is.Null);
-        Assert.That(CasperEnv.NodeAddress, Is.EqualTo("http://localhost:11101/rpc"));
+        Assert.That(CasperEnv.NodeAddress, Is.EqualTo("https://node.example/rpc"));
         Assert.That(CasperEnv.ChainName, Is.EqualTo("from-file"));
         Environment.SetEnvironmentVariable("CHAIN_NAME", "from-process");
         Assert.That(CasperEnv.ChainName, Is.EqualTo("from-process"));
@@ -93,12 +93,31 @@ public class CasperEnvTest
         Assert.That(() => CasperEnv.GetClient(), Throws.InvalidOperationException.With.Message.Contains("NODE_ADDRESS"));
     }
 
+    [TestCase("http://node.example/rpc")]
+    [TestCase("http://localhost:11101/rpc")]
+    [TestCase("http://127.0.0.1:11101/rpc")]
+    public void RejectsHttpWhenCloudKeyIsConfigured(string address)
+    {
+        Environment.SetEnvironmentVariable("NODE_ADDRESS", address);
+        var error = Assert.Throws<InvalidOperationException>(() => CasperEnv.GetClient());
+        Assert.That(error!.Message, Does.Contain("HTTPS").And.Contain("CSPR_CLOUD_API_KEY")
+            .And.Not.Contain("test-cloud-key"));
+    }
+
+    [Test]
+    public void AllowsHttpWithoutCloudAuthentication()
+    {
+        Environment.SetEnvironmentVariable("NODE_ADDRESS", "http://localhost:11101/rpc");
+        Environment.SetEnvironmentVariable("CSPR_CLOUD_API_KEY", " ");
+        using var client = CasperEnv.GetClient();
+    }
+
     [Test]
     public async Task SendsCloudKeyAfterLoggingTheRequest()
     {
         var transport = new StatusHandler();
         using var log = new StringWriter();
-        using var client = new NetCasperClient(CasperEnv.NodeAddress, CasperEnv.CreateHandler(transport, log));
+        using var client = CasperEnv.CreateClient(logging: true, transport, log);
 
         await client.GetNodeStatus();
 
@@ -110,9 +129,10 @@ public class CasperEnvTest
     [Test]
     public async Task OmitsAuthorizationForBlankKey()
     {
+        Environment.SetEnvironmentVariable("NODE_ADDRESS", "http://localhost:11101/rpc");
         Environment.SetEnvironmentVariable("CSPR_CLOUD_API_KEY", " ");
         var transport = new StatusHandler();
-        using var client = new NetCasperClient(CasperEnv.NodeAddress, CasperEnv.CreateHandler(transport, null));
+        using var client = CasperEnv.CreateClient(logging: false, transport);
         await client.GetNodeStatus();
         Assert.That(transport.Authorization, Is.Null);
     }
@@ -123,7 +143,7 @@ public class CasperEnvTest
         var transport = new StatusHandler { Version = "12.1.0" };
         using var http = new HttpClient(transport);
         using var first = new NetCasperClient(CasperEnv.NodeAddress, http);
-        using var second = new NetCasperClient(CasperEnv.NodeAddress, CasperEnv.CreateHandler(new StatusHandler(), null));
+        using var second = CasperEnv.CreateClient(logging: false, new StatusHandler());
 
         var results = await Task.WhenAll(Enumerable.Range(0, 10).Select(_ => CasperEnv.GetApiVersion(first)));
         Assert.That(results, Is.All.EqualTo("12"));

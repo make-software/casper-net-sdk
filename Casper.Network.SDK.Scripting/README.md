@@ -56,6 +56,8 @@ Console.WriteLine(validator.PublicKey);
 
 ## CSPR.cloud and logging
 
-For CSPR.cloud, set `NODE_ADDRESS` to your HTTPS RPC endpoint and `CSPR_CLOUD_API_KEY` to your API key. When configured, the key is sent as the `Authorization` header to the selected node. Unset the key when switching to another endpoint.
+For CSPR.cloud, set `NODE_ADDRESS` to your HTTPS RPC endpoint and `CSPR_CLOUD_API_KEY` to your API key. The client sends the key in the `Authorization` header to the selected node.
+
+When the key is set, `CasperEnv.GetClient()` rejects HTTP endpoints, including localhost. Before switching to a node that should not receive the key, remove `CSPR_CLOUD_API_KEY` from both the process environment and `.env`.
 
 Use `CasperEnv.GetClient(logging: true)` to print RPC requests and responses to standard output. The client adds the authorization header after logging the request. RPC payloads can still contain sensitive information.

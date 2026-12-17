@@ -54,30 +54,33 @@ public static class CasperEnv
 
     /// <summary>
     /// Creates a client for NODE_ADDRESS with optional CSPR_CLOUD_API_KEY authentication.
-    /// Dispose the returned client after use.
+    /// A non-blank API key requires HTTPS, including for localhost. Dispose the returned client after use.
     /// </summary>
     /// <param name="logging">Write RPC requests and responses to standard output.</param>
-    public static NetCasperClient GetClient(bool logging = false)
+    public static NetCasperClient GetClient(bool logging = false) => CreateClient(logging);
+
+    internal static NetCasperClient CreateClient(bool logging, HttpMessageHandler? transport = null,
+        TextWriter? log = null)
     {
         var address = NodeAddress;
         if (!Uri.TryCreate(address, UriKind.Absolute, out var uri) || uri.Scheme is not ("http" or "https"))
             throw new InvalidOperationException("NODE_ADDRESS must be an absolute HTTP or HTTPS URL.");
 
-        var handler = CreateHandler(new HttpClientHandler(),
-            logging ? new StreamWriter(Console.OpenStandardOutput()) : null);
-        return new NetCasperClient(address, handler);
-    }
-
-    internal static RpcLoggingHandler CreateHandler(HttpMessageHandler transport, TextWriter? log)
-    {
-        // Add credentials inside the logger so they never appear in the logged request headers.
         var key = Lookup("CSPR_CLOUD_API_KEY");
-        if (!string.IsNullOrWhiteSpace(key))
+        if (string.IsNullOrWhiteSpace(key))
+            key = null;
+        else if (uri.Scheme != Uri.UriSchemeHttps)
+            throw new InvalidOperationException("NODE_ADDRESS must use HTTPS when CSPR_CLOUD_API_KEY is set.");
+
+        transport ??= new HttpClientHandler();
+        // Add credentials inside the logger so they never appear in the logged request headers.
+        if (key != null)
             transport = new CloudAuthHandler(key, transport);
 
-        return log == null
-            ? new RpcLoggingHandler(transport)
-            : new RpcLoggingHandler(transport) { LoggerStream = log };
+        var handler = logging
+            ? new RpcLoggingHandler(transport) { LoggerStream = log ?? new StreamWriter(Console.OpenStandardOutput()) }
+            : new RpcLoggingHandler(transport);
+        return new NetCasperClient(address, handler);
     }
 
     private sealed class CloudAuthHandler(string key, HttpMessageHandler inner) : DelegatingHandler(inner)
