@@ -35,8 +35,11 @@ jobs:
       - name: Pack CES
         run: dotnet pack Casper.Network.SDK.CES/Casper.Network.SDK.CES.csproj --configuration Release --output artifacts
 
+      - name: Pack Scripting
+        run: dotnet pack Casper.Network.SDK.Scripting/Casper.Network.SDK.Scripting.csproj --configuration Release --output artifacts
+
       # Configure a nuget.org Trusted Publishing policy for make-software/casper-net-sdk,
-      # workflow nuget-publish.yml, with no environment and access to both packages.
+      # workflow nuget-publish.yml, with no environment and access to all three packages.
       - name: Log in to NuGet with Trusted Publishing
         id: nuget_login
         uses: NuGet/login@v1
@@ -56,7 +59,10 @@ jobs:
 
       - name: Tag published versions
         run: |
-          for project in Casper.Network.SDK/Casper.Network.SDK.csproj Casper.Network.SDK.CES/Casper.Network.SDK.CES.csproj; do
+          for project in \
+            Casper.Network.SDK/Casper.Network.SDK.csproj \
+            Casper.Network.SDK.CES/Casper.Network.SDK.CES.csproj \
+            Casper.Network.SDK.Scripting/Casper.Network.SDK.Scripting.csproj; do
             version=$(dotnet msbuild "$project" -getProperty:PackageVersion -nologo)
             tag="v$version"
             if git show-ref --verify --quiet "refs/tags/$tag"; then

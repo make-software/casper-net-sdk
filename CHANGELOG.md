@@ -10,6 +10,12 @@ All notable changes to this project will be documented in this file.  The format
 [comment]: <> (Security:   in case of vulnerabilities)
 
 
+## [Unreleased]
+
+### Added
+
+* Added the optional `Casper.Network.SDK.Scripting` package for .NET 8. Its `CasperEnv` helper loads settings and PEM keys, configures RPC clients with optional CSPR.cloud authentication and logging, and detects the RPC API major version.
+
 ## [3.3.0]
 
 ### Added

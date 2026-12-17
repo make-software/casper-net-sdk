@@ -6,7 +6,8 @@
           "src": "..",
           "files": [
             "Casper.Network.SDK/Casper.Network.SDK.csproj",
-            "Casper.Network.SDK.CES/Casper.Network.SDK.CES.csproj"
+            "Casper.Network.SDK.CES/Casper.Network.SDK.CES.csproj",
+            "Casper.Network.SDK.Scripting/Casper.Network.SDK.Scripting.csproj"
           ]
         }
       ],
