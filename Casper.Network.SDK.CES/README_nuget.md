@@ -1,6 +1,6 @@
 # Casper Event Standard (CES) for .NET
 
-`Casper.Network.SDK.CES` parses typed events emitted by Casper smart contracts that follow the Casper Event Standard. It supports .NET 8 and .NET Standard 2.0 and depends on `Casper.Network.SDK`.
+`Casper.Network.SDK.CES` parses typed events emitted by Casper smart contracts that follow the Casper Event Standard. It supports .NET and .NET Standard 2.0 and depends on `Casper.Network.SDK`.
 
 ## Installation
 
