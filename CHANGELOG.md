@@ -10,6 +10,12 @@ All notable changes to this project will be documented in this file.  The format
 [comment]: <> (Security:   in case of vulnerabilities)
 
 
+## [3.4.0]
+
+### Added
+
+* Added the optional `Casper.Network.SDK.Scripting` package for .NET 8. Its `CasperEnv` helper loads settings and PEM keys, configures RPC clients with optional CSPR.cloud authentication and logging, and detects the RPC API major version. [PR#125](https://github.com/make-software/casper-net-sdk/pull/125).
+
 ## [3.3.0]
 
 ### Added
@@ -230,6 +236,7 @@ This new type permits to parse correctly the value `"00"` used for system blocks
 ### Added
 * Initial release of Casper .NET SDK.
 
+[3.4.0]: https://github.com/make-software/casper-net-sdk/releases/tag/v3.4.0
 [3.3.0]: https://github.com/make-software/casper-net-sdk/releases/tag/v3.3.0
 [3.2.0]: https://github.com/make-software/casper-net-sdk/releases/tag/v3.2.0
 [3.0.0]: https://github.com/make-software/casper-net-sdk/releases/tag/v3.0.0

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <Version>3.4.0</Version>
+        <PackageId>Casper.Network.SDK.Scripting</PackageId>
+        <Authors>make-software</Authors>
+        <PackageProjectUrl>https://github.com/make-software/casper-net-sdk</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/make-software/casper-net-sdk</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <PackageTags>Casper NetCasperSDK Scripting dotenv</PackageTags>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageLicenseFile>LICENSE</PackageLicenseFile>
+        <Description>Load Casper network settings and PEM keys from environment variables or .env files and create RPC clients for .NET scripts.</Description>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="Casper.Network.SDK.Scripting.Test" />
+        <ProjectReference Include="..\Casper.Network.SDK\Casper.Network.SDK.csproj" />
+        <PackageReference Include="DotNetEnv" Version="3.0.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Update="README.md" Pack="true" PackagePath="\" />
+        <None Include="..\LICENSE" Pack="true" PackagePath="\" />
+    </ItemGroup>
+
+</Project>

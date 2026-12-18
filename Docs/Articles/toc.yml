@@ -3,6 +3,8 @@
   items:
   - name: Getting started
     href: GettingStarted.md
+  - name: Scripting with CasperEnv
+    href: Scripting.md
   - name: Working with TransactionV1
     href: WorkingWithTransactionV1.md
   - name: Querying Balances
