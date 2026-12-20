@@ -34,20 +34,35 @@ Add only the settings your script needs. For example, extend the file with the f
 CHAIN_NAME=casper-net-1
 USER_1=./keys/alice.pem
 NODE_2=./keys/validator.pem
-CONTRACT_NAME=counter
 ```
+
+The following `Program.cs` builds, signs and submits a native Delegate transaction on a Casper 2.x network. Use a funded delegator account and a validator that accepts delegations on the configured chain. The example delegates 1,000 CSPR; adjust the amount and payment budget for your network's minimum delegation and fees (1 CSPR = 1,000,000,000 motes).
 
 ```csharp
 using Casper.Network.SDK.Scripting;
+using Casper.Network.SDK.Types;
+using Casper.Network.SDK.Utils;
 
+using var client = CasperEnv.GetClient();
 var alice = CasperEnv.User(1);
 var validator = CasperEnv.Node(2);
-var contract = CasperEnv.Get("CONTRACT_NAME");
 
-Console.WriteLine($"{contract} on {CasperEnv.ChainName} at {CasperEnv.NodeAddress}");
-Console.WriteLine(alice.PublicKey);
-Console.WriteLine(validator.PublicKey);
+var transaction = new Transaction.NativeDelegateBuilder()
+    .From(alice.PublicKey)
+    .Validator(validator.PublicKey)
+    .Amount(1_000_000_000_000)
+    .Payment(2_500_000_000)
+    .ChainName(CasperEnv.ChainName)
+    .Build();
+
+transaction.Sign(alice);
+var response = await client.PutTransaction(transaction);
+Console.WriteLine($"Submitted delegation: {response.GetTransactionHash()}");
 ```
+
+`NODE_2` loads a private PEM file, but this transaction uses only the validator's public key; the validator does not sign it. If you do not control the validator, use `PublicKey.FromHexString("<validator-public-key>")` instead of `CasperEnv.Node(2)` and pass that public key directly to `.Validator(...)`. Never request a validator's private key.
+
+The returned hash confirms submission, not successful execution. Use it with `client.GetTransaction` to check the execution result before treating the delegation as complete.
 
 - Process environment variables take precedence. The optional `.env` file is read once on first fallback, without modifying the process environment.
 - `Get(name)` throws `InvalidOperationException` naming a missing or blank setting. No settings are required until you use them.
